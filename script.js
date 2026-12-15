@@ -4,7 +4,7 @@ const collections = [
     id: "planant",
     title: "Planant",
     subtitle: "A breath suspended in mist",
-    description: "Branching forms, light and colour drift through a dreamlike fog. These paintings hold the tender, weightless feeling of love just as it begins to surface.",
+    description: "A first breath of spring seems to rise through the fog. Branching, flowerlike forms appear and dissolve in the mist, holding love as a tender, weightless presence.",
     cover: "thrill-in-the-fog.webp",
     works: [
       { title: "Thrill in the Fog", image: "thrill-in-the-fog.webp", details: "Oil on canvas · 100 × 100 cm" },
@@ -19,7 +19,7 @@ const collections = [
     id: "prana",
     title: "PRANA",
     subtitle: "The breath within the landscape",
-    description: "A series of imagined landscapes where colour carries a living pulse. The paintings move between atmosphere and organic form, inviting a quiet inward attention.",
+    description: "Prana, the breath of life, moves through these imagined landscapes. Rivers of mist, horizons and glowing colour give visible form to an inner current—quiet, expansive and alive.",
     cover: "prana-01.webp",
     works: [
       { title: "Artwork 01", image: "prana-01.webp", details: "Original painting" },
@@ -32,7 +32,7 @@ const collections = [
     id: "horizon-obsession",
     title: "Horizon Obsession",
     subtitle: "The horizon as a threshold",
-    description: "Land and sky, the material and the spiritual, the hidden and the visible meet along a shifting horizon. Each painting explores the fragile balance between opposing forces.",
+    description: "The horizon divides each canvas into changing worlds: earth and sky, matter and spirit, the hidden and the visible. Three distinct fields of colour, texture and light meet in a delicate balance, with the human presence imagined as a force of connection.",
     cover: "horizon-obsession-part-8.webp",
     works: [
       { title: "Horizon Obsession · Part 6", image: "horizon-obsession-part-6.webp", details: "Oil on canvas · size on request" },
@@ -50,7 +50,7 @@ const collections = [
     id: "espaces-connexions",
     title: "/ESPACES/CONNEXIONS/",
     subtitle: "Organic forms as conduits",
-    description: "Rootlike and floral motifs become characters, carrying energy between colour fields. A movement of feeling passes through each imagined space.",
+    description: "Rootlike and floral forms become characters, carrying energy between fields of colour. Open and enclosed spaces draw the eye through imagined landscapes where feeling seems to flow from one form to another.",
     cover: "espaces-connexions-02.webp",
     works: [
       { title: "/Espaces/Connexions/ · Part 1", image: "espaces-connexions-02.webp", details: "Oil on canvas · 80 × 80 cm" },
@@ -64,7 +64,7 @@ const collections = [
     id: "there",
     title: "There",
     subtitle: "Presence, distance, connection",
-    description: "An intimate group of works that gives shape to the felt distance between places, forms and states of mind.",
+    description: "Across these works, forms and places seem to approach and recede. Mist, distance and small points of colour create a quiet space for sensing connection—between self and other, presence and elsewhere.",
     cover: "there-part-3.webp",
     works: [
       { title: "There · Part 3", image: "there-part-3.webp", details: "Original painting" },
@@ -76,7 +76,7 @@ const collections = [
     id: "embodiment",
     title: "Embodiment",
     subtitle: "Forms made present",
-    description: "Colour and texture give abstract forms a vivid, almost physical presence. These works hold a tension between the familiar body and an imagined landscape.",
+    description: "Here, colour takes on bodily force. Dense reds, shadows and luminous surfaces give imagined forms weight and presence, while the titles open onto mythic and celestial associations.",
     cover: "leviathan.webp",
     works: [
       { title: "Leviathan", image: "leviathan.webp", details: "Original painting" },
