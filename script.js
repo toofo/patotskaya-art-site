@@ -91,44 +91,43 @@ const sections = document.getElementById("collection-sections");
 const dialog = document.getElementById("art-dialog");
 const dialogImage = document.getElementById("dialog-art-image");
 
+function artworkCard(work, collection, featured = false) {
+  const card = document.createElement("article");
+  card.className = "art-card" + (featured ? " art-card-featured" : "");
+  const alt = work.title + ", a painting from " + collection.title;
+  const subject = encodeURIComponent("Enquiry about " + work.title + " — " + collection.title);
+  card.innerHTML = '<button class="art-open" aria-label="View ' + alt + '"><img src="' + work.image + '" alt="' + alt + '" loading="lazy"><span class="view-mark">View ↗</span></button>' +
+    '<div class="art-card-copy"><div><h3>' + work.title + '</h3><p>' + work.details + '</p></div><a class="enquire-link" href="mailto:' + email + '?subject=' + subject + '">Enquire ↗</a></div>' +
+    '<p class="availability">Price and availability on request</p>';
+  card.querySelector(".art-open").addEventListener("click", () => {
+    dialogImage.src = work.image;
+    dialogImage.alt = alt;
+    document.getElementById("dialog-collection").textContent = collection.title;
+    document.getElementById("dialog-title").textContent = work.title;
+    document.getElementById("dialog-meta").textContent = work.details;
+    document.getElementById("dialog-enquire").href = "mailto:" + email + "?subject=" + subject;
+    dialog.showModal();
+  });
+  return card;
+}
+
 collections.forEach((collection, index) => {
   const link = document.createElement("a");
-  link.href = `#collection-${collection.id}`;
+  link.href = "#collection-" + collection.id;
   link.className = "collection-link";
-  link.innerHTML = `<span class="collection-number">0${index + 1}</span><span>${collection.title}</span><span class="arrow">↗</span>`;
+  link.innerHTML = '<span class="collection-number">0' + (index + 1) + '</span><span>' + collection.title + '</span><span class="arrow">↗</span>';
   links.append(link);
 
   const section = document.createElement("section");
   section.className = "collection-section";
-  section.id = `collection-${collection.id}`;
-  section.innerHTML = `
-    <div class="collection-intro">
-      <div><p class="eyebrow">Collection 0${index + 1} · ${collection.works.length} works</p><h2>${collection.title}</h2><p class="collection-subtitle">${collection.subtitle}</p></div>
-      <p class="collection-description">${collection.description}</p>
-    </div>
-    <div class="art-grid"></div>`;
-  const grid = section.querySelector(".art-grid");
+  section.id = "collection-" + collection.id;
+  section.innerHTML = '<div class="collection-intro"><div><p class="eyebrow">Collection 0' + (index + 1) + ' · ' + collection.works.length + ' works</p><h2>' + collection.title + '</h2><p class="collection-subtitle">' + collection.subtitle + '</p></div><p class="collection-description">' + collection.description + '</p></div><div class="collection-featured"></div><div class="art-grid"></div>';
 
-  collection.works.forEach((work, workIndex) => {
-    const card = document.createElement("article");
-    card.className = `art-card ${workIndex === 0 && index % 2 === 0 ? "art-card-featured" : ""}`;
-    const alt = `${work.title}, a painting from ${collection.title}`;
-    card.innerHTML = `
-      <button class="art-open" aria-label="View ${alt}"><img src="${work.image}" alt="${alt}" loading="lazy"><span class="view-mark">View ↗</span></button>
-      <div class="art-card-copy"><div><h3>${work.title}</h3><p>${work.details}</p></div><a class="enquire-link" href="mailto:${email}?subject=${encodeURIComponent(`Enquiry about ${work.title} — ${collection.title}`)}">Enquire ↗</a></div>
-      <p class="availability">Price and availability on request</p>`;
-    const openButton = card.querySelector(".art-open");
-    openButton.addEventListener("click", () => {
-      dialogImage.src = work.image;
-      dialogImage.alt = alt;
-      document.getElementById("dialog-collection").textContent = collection.title;
-      document.getElementById("dialog-title").textContent = work.title;
-      document.getElementById("dialog-meta").textContent = work.details;
-      document.getElementById("dialog-enquire").href = `mailto:${email}?subject=${encodeURIComponent(`Enquiry about ${work.title} — ${collection.title}`)}`;
-      dialog.showModal();
-    });
-    grid.append(card);
-  });
+  const featuredWork = collection.works.find(work => work.image === collection.cover) || collection.works[0];
+  const featuredSlot = section.querySelector(".collection-featured");
+  const grid = section.querySelector(".art-grid");
+  featuredSlot.append(artworkCard(featuredWork, collection, true));
+  collection.works.filter(work => work !== featuredWork).forEach(work => grid.append(artworkCard(work, collection)));
   sections.append(section);
 });
 
