@@ -170,3 +170,52 @@ h1 em, h2 em { font-weight: 400; }
   .site-footer small { align-self: end; justify-self: end; }
   .dialog-copy { padding: 20px; }
 }
+
+
+
+/* Dark gallery direction */
+:root {
+  --paper: #111211;
+  --ink: #e7e5df;
+  --muted: #9a9b96;
+  --line: #343633;
+  --accent: #c8c2b5;
+  --dark: #080909;
+  color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); }
+.site-header { background: rgba(15,16,15,.94); border-bottom: 1px solid rgba(255,255,255,.08); }
+.wordmark span, .main-nav, .eyebrow, .collection-number, .exhibition-year { color: #aaa9a2; }
+.main-nav a:hover, .site-footer a:hover, .collection-link:hover, .enquire-link:hover { color: #fff; }
+.nav-contact, .text-link { border-color: #9a9b96; }
+.hero { background: #171817; }
+.hero-copy { max-width: 590px; }
+.hero h1, .section-heading h2, .artist-note h2, .contact-band h2, .collection-intro h2, .exhibition-heading h2 { letter-spacing: -.035em; }
+.hero-intro, .collection-description, .artist-note-copy p:not(.eyebrow), .contact-band > p:not(.eyebrow) { color: #b7b6b0; }
+.eyebrow, .collection-subtitle { color: #b7b2a7; }
+.hero-index, .hero-index span { color: #8c8d88; }
+.collection-link { background: transparent; }
+.collection-section { border-color: var(--line); }
+.art-open { background: #1c1d1b; }
+.art-open img { background: #1b1c1a; }
+.view-mark { background: rgba(18,19,18,.92); color: #efeee9; }
+.artist-note { background: #1a1b19; }
+.artist-note-image { background: #111211; }
+.exhibition-row.current h3 { color: #f0eee8; }
+.exhibition-list, .exhibition-row { border-color: var(--line); }
+.contact-band { background: #222321; color: #e7e5df; }
+.contact-band .eyebrow { color: #aaa9a2; }
+.contact-band > p:not(.eyebrow), .contact-email { color: #b7b6b0; }
+.button-link { background: #e7e5df; color: #151615; }
+.button-link:hover { background: #c8c5bd; }
+.site-footer { background: #0b0c0b; border-top: 1px solid var(--line); }
+.art-dialog { background: #171817; color: var(--ink); }
+.art-dialog::backdrop { background: rgba(0,0,0,.88); }
+.dialog-close { background: rgba(17,18,17,.92); color: #f0eee8; }
+.dialog-image { background: #101110; }
+@media (max-width: 640px) {
+  .site-header { background: rgba(15,16,15,.97); }
+  .main-nav { background: #111211; }
+  .hero { background: #171817; }
+  .hero-art { min-height: 360px; }
+}
